@@ -17,7 +17,8 @@
     "test": "playwright test",
     "prepare": "husky",
     "preview": "astro build && wrangler dev",
-    "deploy": "SITE_ENV=production astro build && wrangler deploy"
+    "deploy": "SITE_ENV=production astro build && node scripts/check-placeholders.mjs && wrangler deploy",
+    "og": "node scripts/render-og.mjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "14.4.6",

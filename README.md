@@ -28,6 +28,7 @@ Then:
    The job builds with placeholder email values (the Worker reads the real secrets at runtime). If the repo is connected to Workers Builds, turn off its production deploy on push (keep it for branch previews only), or `main` deploys twice and skips the CI gate.
 
 9. Before launch, run the seo skill's pre-launch check.
+10. Going live: follow `launch.md` in the stack-defaults skill. It covers the custom domain in `wrangler.jsonc`, www and HTTPS (`cf-zone-baseline.sh`), DMARC and the live checks. `pnpm run deploy` stops if built pages still contain placeholder text (`scripts/check-placeholders.mjs`); `ALLOW_PLACEHOLDERS=1` overrides it.
 
 **Team mode** (branch + PR, CI blocks merge): remove the hook with `pnpm remove husky lint-staged && rm -rf .husky`, delete the `prepare` and `lint-staged` entries from `package.json`, and protect `main` so it requires the CI check.
 
@@ -37,6 +38,7 @@ Then:
 | ------------------------------------------------ | ------------------------------------------------------------------------------------------ |
 | `dev` / `build`                                  | Astro                                                                                      |
 | `preview` / `deploy`                             | Build, then run it locally in `workerd` (`wrangler dev`) or deploy it as production        |
+| `og`                                             | Render `public/og.png` from `scripts/render-og.mjs` (edit its `og` settings first)         |
 | `lint` / `format` / `format:check` / `typecheck` | ESLint, Prettier (astro and tailwind plugins), `astro check`                               |
 | `test`                                           | Playwright smoke test on the dev server (run `pnpm exec playwright install chromium` once) |
 
