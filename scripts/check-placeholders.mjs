@@ -1,6 +1,6 @@
 // Stops a production deploy that would ship starter or placeholder content.
 // Runs on the built HTML, so it catches text from any source (content files, components, business.ts).
-// Override for a deliberate launch with placeholders: ALLOW_PLACEHOLDERS=1 pnpm run deploy
+// Override for a deliberate launch with placeholders: pnpm run deploy:draft (sets ALLOW_PLACEHOLDERS=1)
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -51,7 +51,7 @@ if (hits.length === 0) {
   );
 } else {
   console.error(
-    `Placeholder check failed on ${hits.length} page(s):\n${hits.join("\n")}\n\nReplace the text, or deploy on purpose with ALLOW_PLACEHOLDERS=1 pnpm run deploy.`,
+    `Placeholder check failed on ${hits.length} page(s):\n${hits.join("\n")}\n\nReplace the text, or deploy on purpose with pnpm run deploy:draft.`,
   );
   process.exit(1);
 }

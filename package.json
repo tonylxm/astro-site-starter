@@ -18,6 +18,7 @@
     "prepare": "husky",
     "preview": "astro build && wrangler dev",
     "deploy": "SITE_ENV=production astro build && node scripts/check-placeholders.mjs && wrangler deploy",
+    "deploy:draft": "ALLOW_PLACEHOLDERS=1 pnpm run deploy",
     "og": "node scripts/render-og.mjs"
   },
   "dependencies": {
